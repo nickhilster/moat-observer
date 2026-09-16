@@ -11,6 +11,9 @@ requires-python = ">=3.12"
 license = { file = "LICENSE" }
 dependencies = [
   "pydantic>=2.10,<3",
+  "pypdf>=5.1,<7",
+  "reportlab>=4.2,<5",
+  "svglib>=1.5,<2",
   "typer>=0.15,<1",
 ]
 
@@ -35,3 +38,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/moat_observer/dogfood/*.py" = ["E501"]
+"src/moat_observer/reports/*.py" = ["E501"]

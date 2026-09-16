@@ -8,8 +8,10 @@ import typer
 from pydantic import ValidationError
 
 from .config import Settings
+from .dogfood.run import run_elevenlabs_dogfood
 from .models import CompanyType, Depth, Lens
 from .persistence import load_observation
+from .persistence.paths import slugify
 from .pipeline import create_dry_run
 
 app = typer.Typer(help="Evidence-backed competitive-intelligence research agent.")
@@ -32,11 +34,34 @@ def observe(
     no_pdf: Annotated[bool, typer.Option()] = False,
     no_one_pager: Annotated[bool, typer.Option()] = False,
     debug: Annotated[bool, typer.Option()] = False,
+    dogfood: Annotated[
+        bool, typer.Option(help="Compile the reviewed ElevenLabs E2E dogfood package.")
+    ] = False,
     dry_run: Annotated[
         bool, typer.Option(help="Plan and persist locally without external calls.")
     ] = False,
 ) -> None:
     del debug  # accepted now; diagnostic output will be added with research execution
+    settings = Settings.from_environment()
+    if dogfood:
+        if slugify(company) != "elevenlabs":
+            typer.echo(
+                "The reviewed V1 dogfood package is available only for ElevenLabs.", err=True
+            )
+            raise typer.Exit(code=2)
+        if no_pdf or no_one_pager:
+            typer.echo("The E2E dogfood gate requires both PDF artifacts.", err=True)
+            raise typer.Exit(code=2)
+        try:
+            directory, warnings = run_elevenlabs_dogfood(output or settings.output_dir)
+        except (OSError, ValidationError, ValueError) as exc:
+            typer.echo(f"Dogfood run failed: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+        typer.echo(f"ElevenLabs E2E dogfood package: {directory.resolve()}")
+        typer.echo("Citation and artifact validation: passed")
+        if warnings:
+            typer.echo("Warnings: " + "; ".join(warnings))
+        return
     if not dry_run:
         typer.echo(
             "Research execution is not implemented in Phase 1. Re-run with --dry-run.",
@@ -44,7 +69,6 @@ def observe(
         )
         raise typer.Exit(code=2)
 
-    settings = Settings.from_environment()
     try:
         observation_date = (
             datetime.strptime(as_of, "%Y-%m-%d").date() if as_of is not None else date.today()

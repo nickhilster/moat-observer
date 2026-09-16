@@ -54,6 +54,7 @@ class Observation(StrictModel):
     generated_at: datetime
     run_metadata: RunMetadata
     research_coverage: ResearchCoverage
+    executive_summary: dict[str, Any] = Field(default_factory=dict)
     business_model: dict[str, Any] = Field(default_factory=dict)
     market: dict[str, Any] = Field(default_factory=dict)
     value_chain: ValueChain = Field(default_factory=ValueChain)
