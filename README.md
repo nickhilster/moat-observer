@@ -10,6 +10,19 @@ continuous-capture slice. The dry run validates inputs and persistence without
 research or model calls. The dogfood command compiles the checked-in research
 fixture through the reporting and validation path.
 
+## Start with an agent
+
+Point your agent at this repository and ask it to follow
+[AGENT-QUICKSTART.md](AGENT-QUICKSTART.md) for a named company and research question.
+
+> Research Acme's competitive position using Moat Observer. Return the
+> source-linked report and one-page brief, with uncertainties and local paths.
+
+The agent conducts research using its authorized tools. `moat init` creates a
+local workspace and `moat report` renders a supplied, citation-checked
+observation into HTML, Markdown and PDF. The CLI does not independently browse
+or generate research. Reports remain drafts for human review.
+
 ## Development setup
 
 Python 3.12 or newer is required. With `uv` installed:

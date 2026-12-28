@@ -11,6 +11,7 @@ from .config import Settings
 from .continuous.cli import capture, delta, snapshot, watch_app
 from .dogfood.run import run_elevenlabs_dogfood
 from .models import CompanyType, Depth, Lens
+from .onboarding.cli import init, report
 from .persistence import load_observation
 from .persistence.paths import slugify
 from .pipeline import create_dry_run
@@ -22,6 +23,8 @@ app.add_typer(research_app, name="research")
 app.command()(capture)
 app.command()(delta)
 app.command()(snapshot)
+app.command()(init)
+app.command()(report)
 
 
 @app.command()

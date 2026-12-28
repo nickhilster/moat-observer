@@ -37,7 +37,8 @@ def validate_citation_integrity(observation: Observation) -> list[str]:
         if not thesis.contradiction_queries:
             errors.append(f"{thesis.thesis_id} has no falsification question")
         if not any(
-            result["thesis_id"] == thesis.thesis_id for result in observation.contradiction_results
+            result.get("thesis_id") == thesis.thesis_id
+            for result in observation.contradiction_results
         ):
             errors.append(f"{thesis.thesis_id} has no contradiction result")
     for scenario in observation.scenarios:
