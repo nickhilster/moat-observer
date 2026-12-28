@@ -1,0 +1,30 @@
+{
+  "schema_version": "watch/1",
+  "entity_id": "cedar-example",
+  "company_name": "Cedar Example (fictional)",
+  "sources": [
+    {
+      "source_id": "src_pricing",
+      "url": "https://cedar.example/pricing",
+      "approved_by": "synthetic fixture author",
+      "rights_note": "Invented fixture content, MIT license",
+      "retention": "normalized_text",
+      "material_terms": [
+        "single sign-on",
+        "plan",
+        "price"
+      ]
+    },
+    {
+      "source_id": "src_changelog",
+      "url": "https://cedar.example/changelog",
+      "approved_by": "synthetic fixture author",
+      "rights_note": "Invented fixture content, MIT license",
+      "retention": "normalized_text",
+      "material_terms": [
+        "release",
+        "exports"
+      ]
+    }
+  ]
+}

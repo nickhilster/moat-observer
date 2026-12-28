@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "observation_id": "obs_cedar_baseline",
+  "company": {
+    "canonical_name": "Cedar Example (fictional)",
+    "slug": "cedar-example",
+    "official_domain": null,
+    "company_type": null,
+    "ticker": null,
+    "exchange": null,
+    "aliases": [],
+    "resolution_confidence": "low"
+  },
+  "as_of": "2026-01-01",
+  "generated_at": "2026-01-01T12:00:00Z",
+  "run_metadata": {
+    "run_id": "run_cedar_baseline",
+    "mode": "observe",
+    "dry_run": false,
+    "created_at": "2026-01-01T12:00:00Z",
+    "lens": "general",
+    "depth": "standard",
+    "model_alias": null,
+    "research_budget": 0,
+    "external_calls": 0,
+    "pipeline_stages": [
+      "synthetic_fixture"
+    ]
+  },
+  "research_coverage": {
+    "required_domains": [],
+    "completed_domains": [],
+    "gaps": [
+      "Synthetic baseline; feature availability unresolved."
+    ]
+  },
+  "executive_summary": {},
+  "business_model": {},
+  "market": {},
+  "value_chain": {
+    "layers": [],
+    "edges": []
+  },
+  "moats": [],
+  "pressures": [],
+  "dependencies": [],
+  "substitutes": [],
+  "internal_build": [],
+  "management_adaptation": [],
+  "theses": [
+    {
+      "thesis_id": "th_sso",
+      "statement": "The public Business plan lists single sign-on as available.",
+      "mechanism": "Access controls may support enterprise adoption.",
+      "supporting_evidence_ids": [],
+      "counter_evidence_ids": [],
+      "assumptions": [],
+      "affected_moat_ids": [],
+      "status": "provisional",
+      "confidence": "low",
+      "contradiction_queries": [
+        "Does the pricing page say single sign-on is unavailable?"
+      ]
+    }
+  ],
+  "contradiction_results": [
+    {
+      "thesis_id": "th_sso",
+      "outcome": "unresolved",
+      "notes": "Synthetic baseline has no SSO evidence."
+    }
+  ],
+  "scenarios": [],
+  "signals": [],
+  "unknowns": [],
+  "evidence": [
+    {
+      "evidence_id": "ev_cedar_plan",
+      "statement": "The fixture pricing page lists a Business plan.",
+      "source_ids": [
+        "src_cedar_pricing"
+      ],
+      "locator": "normalized line 2",
+      "observed_at": "2026-01-01T12:00:00Z",
+      "epistemic_type": "fact",
+      "confidence": "low",
+      "freshness_class": "short",
+      "tags": [],
+      "notes": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src_cedar_pricing",
+      "url": "https://cedar.example/pricing",
+      "title": "Fictional pricing page",
+      "publisher": "Cedar Example (fictional)",
+      "published_at": null,
+      "accessed_at": "2026-01-01T12:00:00Z",
+      "source_type": "official",
+      "primary": false,
+      "independence_group": "synthetic-cedar",
+      "content_hash": "8ecaa154cfea3ba4d11db00893cde63c777ca1c4a2907c3be8356dac8d323efd",
+      "retrieval_method": "synthetic fixture",
+      "status": "ok",
+      "notes": null
+    }
+  ],
+  "artifacts": []
+}

@@ -8,13 +8,20 @@ import typer
 from pydantic import ValidationError
 
 from .config import Settings
+from .continuous.cli import capture, delta, snapshot, watch_app
 from .dogfood.run import run_elevenlabs_dogfood
 from .models import CompanyType, Depth, Lens
 from .persistence import load_observation
 from .persistence.paths import slugify
 from .pipeline import create_dry_run
+from .research.cli import research_app
 
 app = typer.Typer(help="Evidence-backed competitive-intelligence research agent.")
+app.add_typer(watch_app, name="watch")
+app.add_typer(research_app, name="research")
+app.command()(capture)
+app.command()(delta)
+app.command()(snapshot)
 
 
 @app.command()

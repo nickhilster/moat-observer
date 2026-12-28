@@ -10,3 +10,9 @@ build/
 output/
 tmp/
 .playwright-cli/
+
+# Local continuous-intelligence state
+.moat-observer/
+
+# TrackerBuddy's local outbox includes absolute checkout paths.
+.tracker/events/*.json

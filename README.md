@@ -5,10 +5,10 @@ auditable competitive-intelligence observations. It separates sourced evidence
 from inference, tests important theses for contradiction, and preserves
 uncertainty rather than manufacturing a universal moat score.
 
-The repository is currently at **Phase 1: skeleton plus one reviewed dogfood
-baseline**. The dry run validates inputs and persistence without making research
-or model calls. The ElevenLabs dogfood command compiles the checked-in research
-fixture through the complete reporting and validation path.
+The repository includes a reviewed ElevenLabs dogfood baseline and a local
+continuous-capture slice. The dry run validates inputs and persistence without
+research or model calls. The dogfood command compiles the checked-in research
+fixture through the reporting and validation path.
 
 ## Development setup
 
@@ -46,9 +46,20 @@ moat inspect PATH_TO_OBSERVATION
 moat validate PATH_TO_OBSERVATION
 ```
 
-Live, provider-backed observation is not available yet. A non-dry observation
-without `--dogfood` exits clearly because research providers are intentionally
-not wired yet.
+Live strategy research is not available yet. A non-dry observation without
+`--dogfood` exits clearly because research providers are not wired.
+
+## Continuous capture
+
+Register approved public sources, capture versions and inspect source-linked
+deltas with `moat watch add`, `moat capture`, `moat delta` and `moat snapshot`.
+The [local capture guide](docs/07-continuous-capture.md) includes a network-free
+two-observation example, live access boundaries and limitations. See the
+[architecture audit](docs/06-continuous-intelligence-audit.md) for the gate
+sequence and [v0.1 proposal](docs/05-continuous-intelligence-v0.1.md).
+
+The [bounded research guide](docs/08-bounded-research.md) covers local thesis
+review, reproducible dossiers and the proposed live pilot.
 
 The mission, analytical method, system design, and V1 specification live in
 [`docs/`](docs/).

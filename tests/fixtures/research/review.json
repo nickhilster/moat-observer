@@ -1,0 +1,29 @@
+{
+  "schema_version": "research-review/1",
+  "dossier_hash": "c3e690d5b503e33888445e01d9983320bc183f741f00f8c491d4b6f85bf1e0ac",
+  "reviewer": "synthetic fixture reviewer",
+  "reviewed_at": "2026-01-04T12:00:00Z",
+  "decisions": [
+    {
+      "candidate_id": "cand_bf09b26794ba678adbc2f0b201b2f757466c629dc77f3e7703613686cfb5bb61",
+      "relation": "support",
+      "rationale": "Synthetic reviewer: the captured wording explicitly states availability.",
+      "confidence": "low"
+    },
+    {
+      "candidate_id": "cand_458cd95a674dde465c369b5737a98178df599a8303c0d1422baca9dc515706ac",
+      "relation": "contrary",
+      "rationale": "Synthetic reviewer: the captured wording explicitly states unavailability.",
+      "confidence": "low"
+    }
+  ],
+  "thesis_decisions": [
+    {
+      "thesis_id": "th_sso",
+      "status": "unresolved",
+      "confidence": "low",
+      "rationale": "The later wording conflicts with the earlier page. Availability and rollout scope remain unverified."
+    }
+  ],
+  "reviewer_kind": "synthetic"
+}

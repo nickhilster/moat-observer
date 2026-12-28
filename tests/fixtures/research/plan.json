@@ -1,0 +1,31 @@
+{
+  "schema_version": "research-plan/1",
+  "entity_id": "cedar-example",
+  "cutoff": "2026-01-03T23:00:00Z",
+  "capture_ids": [
+    "cap_b99550fa9020656aebd370de238c45bdd18781931cadc6856daf619656fcc624",
+    "cap_2889d12161bf261c85c961c64457c11f5cea1f78c65b64994ae580d49f134c5b"
+  ],
+  "max_queries": 2,
+  "max_hits_per_query": 10,
+  "queries": [
+    {
+      "query_id": "sso-support",
+      "thesis_id": "th_sso",
+      "purpose": "support",
+      "question": "Does pricing list single sign-on as available?",
+      "terms": [
+        "single sign-on: available"
+      ]
+    },
+    {
+      "query_id": "sso-contradiction",
+      "thesis_id": "th_sso",
+      "purpose": "contradiction",
+      "question": "Does the pricing page say single sign-on is unavailable?",
+      "terms": [
+        "single sign-on: unavailable"
+      ]
+    }
+  ]
+}
